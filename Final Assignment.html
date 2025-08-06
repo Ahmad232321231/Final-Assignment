@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Favorite Song</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 30px;
+      color: #ffcc00;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      background-color: #ff5722;
+      margin: 40px auto;
+      border-radius: 10px;
+      position: relative;
+      animation: moveBox 4s infinite alternate;
+    }
+
+    @keyframes moveBox {
+      0% { left: 0; }
+      100% { left: calc(100% - 100px); }
+    }
+
+    iframe {
+      margin-top: 20px;
+      width: 560px;
+      height: 315px;
+      border: none;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>My Favorite Song</h1>
+
+  <!-- Animated box using CSS keyframes -->
+  <div class="box"></div>
+
+  <!-- Embedded YouTube video -->
+  <iframe 
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+    title="YouTube video player"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    // Optional JavaScript animation (glow effect)
+    const box = document.querySelector('.box');
+    let glow = false;
+
+    setInterval(() => {
+      box.style.boxShadow = glow 
+        ? 'none' 
+        : '0 0 20px 5px rgba(255, 87, 34, 0.7)';
+      glow = !glow;
+    }, 500);
+  </script>
+
+</body>
+</html>
